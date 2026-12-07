@@ -193,6 +193,8 @@
     .duvidas .lista { max-width:760px; }
   }
 </style>
+<script src="/assets/js/analytics.js" defer></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1674671890520272&ev=PageView&noscript=1" alt=""></noscript>
 </head>
 <body>
 
@@ -331,6 +333,10 @@
 <div class="barra" id="barra" aria-hidden="true"><b>R$ 10<small>pagamento único</small></b><a class="btn" href="#comprar">Quero o curso</a></div>
 
 <script>
+  window.addEventListener('load', function () {
+    try { fbq('track', 'ViewContent', { content_name: 'Criar Site pelo Celular', value: 10, currency: 'BRL' }); } catch (_) {}
+  });
+
   // Barra fixa de compra no celular: some quando o formulário está na tela
   (function () {
     const barra = document.getElementById('barra');
@@ -358,6 +364,7 @@
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    try { fbq('track', 'InitiateCheckout', { value: 10, currency: 'BRL', content_name: 'Criar Site pelo Celular' }); } catch (_) {}
     erro.style.display = 'none';
     btn.disabled = true;
     btn.textContent = 'Gerando pagamento...';
